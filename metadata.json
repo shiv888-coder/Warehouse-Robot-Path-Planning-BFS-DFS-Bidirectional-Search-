@@ -1,0 +1,6 @@
+{
+  "name": "Warehouse Robot Path Planning",
+  "description": "Interactive Artificial Intelligence simulator for warehouse robot path planning comparing Breadth-First Search (BFS), Depth-First Search (DFS), and Bidirectional Search.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

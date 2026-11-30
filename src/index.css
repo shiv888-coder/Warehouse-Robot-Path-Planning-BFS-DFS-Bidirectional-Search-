@@ -1,0 +1,138 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  code,
+  kbd,
+  pre,
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+/* Industrial hazard stripe pattern for restricted structural bays */
+.industrial-hazard {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(249, 115, 22, 0.38) 0px,
+    rgba(249, 115, 22, 0.38) 4px,
+    rgba(15, 23, 42, 0.92) 4px,
+    rgba(15, 23, 42, 0.92) 9px
+  );
+}
+
+/* Industrial concrete warehouse floor subtle texture (works cleanly in light & dark modes) */
+.warehouse-floor {
+  background-color: #cbd5e1;
+  background-image:
+    linear-gradient(to right, rgba(15, 23, 42, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.045) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.dark .warehouse-floor {
+  background-color: #080e1a;
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Top-down industrial pallet rack styling */
+.storage-rack-cell {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 -2px 0 rgba(2, 6, 23, 0.65),
+    0 1px 2px rgba(2, 6, 23, 0.45);
+}
+
+@keyframes cell-visit {
+  0% {
+    transform: scale(0.62);
+    opacity: 0.45;
+  }
+  70% {
+    transform: scale(1.04);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes cell-path {
+  0% {
+    transform: scale(0.75);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes agv-beacon {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.75;
+  }
+  70% {
+    transform: scale(1.38);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.38);
+    opacity: 0;
+  }
+}
+
+@keyframes agv-wheel-drive {
+  0% {
+    transform: translateX(-1px);
+  }
+  50% {
+    transform: translateX(1px);
+  }
+  100% {
+    transform: translateX(-1px);
+  }
+}
+
+.animate-cell-visit {
+  animation: cell-visit 200ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-cell-path {
+  animation: cell-path 180ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-agv-beacon {
+  animation: agv-beacon 1.35s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.animate-agv-wheels {
+  animation: agv-wheel-drive 160ms linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-cell-visit,
+  .animate-cell-path,
+  .animate-agv-beacon,
+  .animate-agv-wheels {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}

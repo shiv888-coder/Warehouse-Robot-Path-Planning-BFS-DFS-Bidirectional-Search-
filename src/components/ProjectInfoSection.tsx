@@ -75,7 +75,7 @@ export function ProjectInfoSection() {
                 <span className="font-semibold text-slate-900 dark:text-slate-100">
                   Warehouse Floor Graph Modeling:{' '}
                 </span>
-                Open warehouse aisles across Zones A, B, and C form an unweighted 4-directional graph, while storage racks and restricted safety bays act as impassable nodes.
+                Every cell of the 25 × 15 search graph maps directly onto the top-down industrial warehouse floor across Zones A, B, and C, where open driving aisles are traversable nodes and labeled storage racks and restricted safety bays are impassable obstacles.
               </div>
             </li>
             <li className="flex gap-3">
@@ -95,9 +95,9 @@ export function ProjectInfoSection() {
               </span>
               <div>
                 <span className="font-semibold text-slate-900 dark:text-slate-100">
-                  Two-Phase Exploration &amp; AGV Dispatch:{' '}
+                  Aisle Exploration &amp; AGV Navigation:{' '}
                 </span>
-                First, explored warehouse locations animate in exact search order; once the path is reconstructed, directional markers appear and the AGV travels cell by cell along the calculated route to dock at the target shelf.
+                Explored aisles illuminate on the warehouse floor in real search order; once a path is reconstructed, directional route markers appear and the AGV robot drives cell by cell along the calculated route to dock at the target shelf.
               </div>
             </li>
             <li className="flex gap-3">

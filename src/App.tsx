@@ -466,6 +466,7 @@ export default function App() {
           {/* Live AGV Telemetry & Search Metrics */}
           <StatsBar
             status={status}
+            selectedAlgorithm={selectedAlgorithm}
             robotPos={robotPos}
             goalPos={goal}
             cols={DEFAULT_COLS}
@@ -476,7 +477,7 @@ export default function App() {
             pathFound={displayedPathFound}
           />
 
-          {/* Interactive Warehouse Floor + Industrial Control Dashboard */}
+          {/* Interactive 2D Industrial Warehouse Floor + Industrial Control Dashboard */}
           <div className="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
             <div className="xl:col-span-8 2xl:col-span-9">
               <WarehouseGrid

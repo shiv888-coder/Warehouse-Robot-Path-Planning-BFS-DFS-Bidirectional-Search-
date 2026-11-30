@@ -7,11 +7,13 @@ import {
   Radar,
   ShieldCheck,
 } from 'lucide-react';
-import type { Position, SimulationStatus } from '../algorithms/types';
+import type { AlgorithmId, Position, SimulationStatus } from '../algorithms/types';
+import { ALGORITHM_METADATA } from '../algorithms/metadata';
 import { formatGridCoord, getZoneForCol } from '../algorithms/warehouseZones';
 
 interface StatsBarProps {
   status: SimulationStatus;
+  selectedAlgorithm: AlgorithmId;
   robotPos: Position;
   goalPos: Position;
   cols: number;
@@ -54,6 +56,7 @@ const STATUS_DISPLAY: Record<
 
 export function StatsBar({
   status,
+  selectedAlgorithm,
   robotPos,
   goalPos,
   cols,
@@ -64,6 +67,7 @@ export function StatsBar({
   pathFound,
 }: StatsBarProps) {
   const statusMeta = STATUS_DISPLAY[status];
+  const algoMeta = ALGORITHM_METADATA[selectedAlgorithm];
   const robotZone = getZoneForCol(robotPos.col, cols);
   const goalZone = getZoneForCol(goalPos.col, cols);
 
@@ -115,13 +119,19 @@ export function StatsBar({
           </div>
           <div
             data-testid="stat-path-found"
-            className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400"
+            className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400 truncate"
           >
-            {pathFound === null
-              ? 'Route pending'
-              : pathFound
-              ? 'Route verified'
-              : 'No valid route'}
+            <span data-testid="stat-algorithm" className="font-mono font-medium text-slate-700 dark:text-slate-300">
+              {algoMeta.shortName}
+            </span>
+            <span aria-hidden="true"> · </span>
+            <span>
+              {pathFound === null
+                ? 'Route pending'
+                : pathFound
+                ? 'Route verified'
+                : 'No valid route'}
+            </span>
           </div>
         </div>
 

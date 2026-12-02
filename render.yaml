@@ -1,12 +1,11 @@
 services:
   - type: web
     name: warehouse-robot-path-planning
-    runtime: node
-    plan: free
-    buildCommand: bun install --frozen-lockfile && bun run build
-    startCommand: bun run start
-    healthCheckPath: /healthz
-    envVars:
-      - key: NODE_ENV
-        value: production
+    runtime: static
+    buildCommand: npm install && npm run build
+    staticPublishPath: ./dist
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
 

@@ -440,7 +440,7 @@ export default function App() {
     isRouteRevealed ? true : status === 'unreachable' ? false : null;
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-100 dark:bg-[#09101D] text-slate-900 dark:text-slate-100 transition-colors duration-200">
+    <div className="min-h-screen flex flex-col bg-slate-100 dark:bg-[#09101D] text-slate-900 dark:text-slate-100">
       <Header
         isDark={isDark}
         onToggleTheme={() => setIsDark((prev) => !prev)}
